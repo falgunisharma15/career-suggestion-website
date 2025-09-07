@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Career Quiz</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+    <h2>Answer a few questions</h2>
+    <form id="quizForm">
+      <label>1. What is your favorite subject?</label><br>
+      <select id="q1">
+        <option value="science">Science</option>
+        <option value="math">Math</option>
+        <option value="art">Art</option>
+        <option value="sports">Sports</option>
+        <option value="business">Business</option>
+         <option value="english">English</option>
+      </select><br><br>
+
+      <label>2. What do you enjoy?</label><br>
+      <select id="q2">
+        <option value="helping">Helping people</option>
+        <option value="solving">Solving problems</option>
+        <option value="creating">Creating things</option>
+        <option value="leading">Leading teams</option>
+        <option value="managing">Managing projects</option>
+        <option value="writing">Writing</option>
+      </select><br><br>
+
+      <label>3. Do you prefer working with people or technology?</label><br>  
+      <select id="q3" required>
+        <option value="">--Select Preference--</option>
+        <option value="people">People</option>
+        <option value="technology">Technology</option>
+        <option value="both">Both</option>
+      </select><br><br>
+
+      <button type="submit">Submit</button>
+    </form>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

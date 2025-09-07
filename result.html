@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Career Suggestion Result</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="main-content">
+
+    <!-- Left: Text and Link -->
+    <div class="container">
+      <h2>Your Suggested Career Path</h2>
+      <p id="resultText"></p>
+      <a href="#" id="learnMore" class="learn-more" target="_blank" style="display:none;"></a>
+      <br><br>
+      <a href="index.html">Back to Home</a>
+    </div>
+
+    <!-- Right: Career Image -->
+    <div class="result-image">
+      <img id="careerImage" src="" alt="Career Image" style="display: none;" />
+    </div>
+
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const career = params.get("career");
+
+    const resultText = document.getElementById("resultText");
+    const careerImage = document.getElementById("careerImage");
+    const learnMore = document.getElementById("learnMore");
+
+    const careerImages = {
+      "Doctor": "images/doctor.png",
+      "Engineer": "images/engineer.png",
+      "Designer": "images/designer.png",
+      "Sports Coach": "images/coach.png",
+      "Business Manager": "images/manager.png",
+      "Content Writer": "images/writer.png",
+      "Entrepreneur": "images/entrepreneur.png",
+      "Teacher": "images/teacher.png"
+    };
+
+    const careerLinks = {
+      "Doctor": "https://www.shiksha.com/mbbs-chp", 
+      "Engineer": "https://www.shiksha.com/engineering-chp",
+      "Designer": "https://www.shiksha.com/design-chp",
+      "Sports Coach": "https://www.careers360.com/careers/sports-coach",
+      "Business Manager": "https://www.shiksha.com/business-management-studies-chp",
+      "Content Writer": "https://www.careers360.com/careers/content-writer",
+      "Entrepreneur": "https://www.careers360.com/careers/entrepreneur",
+      "Teacher":"https://www.shiksha.com/teaching-education-chp"
+    };
+
+    if (career) {
+      resultText.innerHTML = `Based on your answers, a suitable career path is: <strong>${career}</strong>`;
+
+      if (careerImages[career]) {
+        careerImage.src = careerImages[career];
+        careerImage.style.display = "block";
+      }
+
+      if (careerLinks[career]) {
+        learnMore.href = careerLinks[career];
+        learnMore.textContent = `Learn more about ${career}`;
+        learnMore.style.display = "inline-block";
+      }
+
+    } else {
+      resultText.textContent = "No result found.";
+    }
+  </script>
+</body>
+</html>
